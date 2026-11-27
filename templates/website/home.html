@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static site_tags %}
+{% block content %}
+{% if hero_video_enabled %}
+<section class="video-banner" aria-label="{% tr 'Network technology video' 'Video ya teknolojia ya mitandao' %}">
+  <div class="video-stage">
+    <video id="hero-banner-video" playsinline muted loop preload="none" {% if not hero_video_url %}poster="{% static 'video/hero-poster.jpg' %}"{% endif %} data-hero-video>
+      <source src="{% if hero_video_url %}{{ hero_video_url }}{% else %}{% static 'video/hero-banner.mp4' %}{% endif %}" type="video/mp4">
+    </video>
+    <button type="button" class="video-play" data-video-toggle aria-controls="hero-banner-video" aria-label="{% tr 'Play or pause video' 'Cheza au simamisha video' %}" data-play="{% tr 'Play video' 'Cheza video' %}" data-pause="{% tr 'Pause video' 'Simamisha video' %}">
+      <span aria-hidden="true">▶</span><span data-video-label>{% tr 'Play video' 'Cheza video' %}</span>
+    </button>
+  </div>
+  <div class="wrap video-caption"><span>{% tr 'Manufacturer or network showcase video' 'Video ya mtengenezaji au onyesho la mtandao' %}</span><a href="{% url 'hardware' %}">{% tr 'Explore tested hardware' 'Angalia vifaa vilivyojaribiwa' %} ↗</a></div>
+</section>
+{% endif %}
+
+<section class="hero hero-soft">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>{% tr 'THE CLOUD PLATFORM FOR WI-FI BUSINESSES' 'MFUMO WA WINGU KWA BIASHARA ZA WI-FI' %}</div>
+      <h1>{% if site_title and site_title != 'WorldLink Hotspot Cloud' %}{{ site_title }}{% else %}{% tr 'Turn your Wi-Fi' 'Geuza Wi-Fi yako' %}<br><span>{% tr 'into a business.' 'kuwa biashara.' %}</span>{% endif %}</h1>
+      <p class="lead">{% if site_description %}{{ site_description }}{% else %}{% tr 'WorldLink Hotspot Cloud helps you sell internet access, manage hotspot users, accept supported mobile money payments and monitor business performance from one cloud workspace.' 'WorldLink Hotspot Cloud hukusaidia kuuza intaneti, kusimamia watumiaji wa hotspot, kupokea malipo ya simu yanayowezeshwa na kufuatilia utendaji wa biashara kupitia sehemu moja ya wingu.' %}{% endif %}</p>
+      <div class="button-row">
+        <a class="btn primary large" href="{% url 'register' %}">{% tr 'Get started' 'Anza sasa' %} <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary large" href="{% url 'demo' %}"><span class="play-icon" aria-hidden="true">▷</span>{% tr 'Explore the demo' 'Angalia onyesho' %}</a>
+      </div>
+      <div class="hero-meta"><span><i></i>{% tr 'Built for Tanzania' 'Kwa biashara za Tanzania' %}</span><span><i></i>{% tr 'Mobile, voucher and cloud ready' 'Tayari kwa simu, vocha na wingu' %}</span></div>
+    </div>
+    <div class="hero-visual hero-visual-soft" {% if site_media.hero_background_image %}style="background-image:url('{{ site_media.hero_background_image }}')"{% endif %}>
+      <div class="visual-label"><span>{% tr 'PRODUCT PREVIEW' 'ONYESHO LA MFUMO' %}</span><span class="live-indicator"><i></i>{% tr 'Interactive preview' 'Onyesho' %}</span></div>
+      {% include 'website/dashboard.html' %}
+      <div class="visual-caption"><span>{% tr 'Illustrative dashboard · not live data' 'Mfano wa dashibodi · si data halisi' %}</span><a href="{% url 'demo' %}">{% tr 'Explore' 'Angalia' %} ↗</a></div>
+      {% if site_media.hero_card_image %}<div class="hero-float-card">
+        <img src="{% if site_media.hero_card_image %}{{ site_media.hero_card_image }}{% else %}{% static 'images/photos/desk.webp' %}{% endif %}" alt="{% tr 'Planning and support workspace' 'Eneo la mipango na msaada' %}" loading="lazy" decoding="async">
+        <div class="hero-float-label">{% tr 'Cloud workspace + real support' 'Mfumo wa wingu + msaada halisi' %}</div>
+      </div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="network-strip">
+  <div class="wrap strip-grid">
+    <div><span class="micro">{% tr 'BUILT AROUND YOUR BUSINESS' 'KWA AJILI YA BIASHARA YAKO' %}</span><p>{% tr 'From connection to collection.' 'Kutoka muunganisho hadi malipo.' %}</p></div>
+    <div class="strip-item"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="21" r=".5"/></svg> {% tr 'Wi-Fi access' 'Intaneti' %}</div>
+    <div class="strip-item"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4M10 18h4"/></svg> {% tr 'Mobile money' 'Malipo kwa simu' %}</div>
+    <div class="strip-item"><svg viewBox="0 0 24 24"><path d="M4 17h16v4H4zM4 13h16v-3H4zM4 6h16V3H4zM8 5h.1M8 11.5h.1M8 19h.1"/></svg> {% tr 'Cloud control' 'Mfumo wa wingu' %}</div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head reveal"><div><span class="eyebrow">{% tr 'THE PLATFORM' 'MFUMO' %}</span><h2>{% tr 'Everything in one place.' 'Kila kitu sehemu moja.' %}</h2></div><p>{% tr 'Spend less time managing connections and more time growing your business.' 'Tumia muda mfupi kusimamia miunganisho na muda mwingi kukuza biashara.' %}</p></div>
+  <div class="bento reveal">
+    <article class="feature-card feature-wide">
+      <div class="feature-top"><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8m-8 4h5"/></svg></span><span class="mini-tag">{% tr 'Access management' 'Usimamizi' %}</span></div>
+      <h3>{% tr 'Your network. Your rules.' 'Mtandao wako. Kanuni zako.' %}</h3>
+      <p>{% tr 'Create internet packages, issue vouchers and monitor customer sessions.' 'Tengeneza vifurushi, toa vocha na fuatilia matumizi.' %}</p>
+      <div class="package-preview"><div class="package-head"><span>{% tr 'Internet packages' 'Vifurushi vya intaneti' %}</span><span>+ {% tr 'New package' 'Kifurushi kipya' %}</span></div>{% for row in '123' %}<div class="package-row"><span class="package-icon">{% if row == '1' %}01{% elif row == '2' %}24{% else %}07{% endif %}</span><span><b>{% if row == '1' %}{% tr 'Hourly pass' 'Saa moja' %}{% elif row == '2' %}{% tr 'Day pass' 'Siku moja' %}{% else %}{% tr 'Weekly pass' 'Wiki moja' %}{% endif %}</b><small>{% tr 'Example package' 'Mfano wa kifurushi' %}</small></span><span class="status"><i></i>{% tr 'Active' 'Inatumika' %}</span></div>{% endfor %}</div>
+      <a class="text-link" href="{% url 'feature_detail' 'vouchers' %}">{% tr 'Explore features' 'Angalia vipengele' %} ↗</a>
+    </article>
+
+    <article class="feature-card payment-card">
+      <div class="feature-top"><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m9 12 2 2 4-4M10 18h4"/></svg></span><span class="mini-tag">{% tr 'Payments' 'Malipo' %}</span></div>
+      <h3>{% tr 'Pay. Connect. Go.' 'Lipa. Unganisha. Tumia.' %}</h3>
+      <p>{% tr 'Let verified payments unlock access on supported devices.' 'Malipo yaliyothibitishwa huruhusu matumizi kwenye vifaa vinavyofaa.' %}</p>
+      <div class="payment-flow"><div><span class="flow-dot">1</span><span>{% tr 'Choose a package' 'Chagua kifurushi' %}</span></div><div><span class="flow-dot">2</span><span>{% tr 'Confirm mobile payment' 'Thibitisha malipo' %}</span></div><div><span class="flow-dot success-dot">✓</span><span>{% tr 'Access activated' 'Matumizi yameruhusiwa' %}</span></div></div>
+      <a class="text-link" href="{% url 'feature_detail' 'mobile-money' %}">{% tr 'Payment workflow' 'Jinsi ya kulipa' %} ↗</a>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-top"><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 4 2 4-6"/></svg></span><span class="mini-tag">{% tr 'Insights' 'Takwimu' %}</span></div>
+      <h3>{% tr 'Know your numbers.' 'Fahamu biashara yako.' %}</h3>
+      <p>{% tr 'Follow sales, earnings and daily performance from one workspace.' 'Fuatilia mauzo, mapato na utendaji wa kila siku.' %}</p>
+      <div class="mini-chart" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:76%"></i><i style="--h:98%"></i></div>
+      <a class="text-link" href="{% url 'feature_detail' 'sales-expenses' %}">{% tr 'See the platform' 'Angalia mfumo' %} ↗</a>
+    </article>
+
+    <article class="feature-card connectivity-card">
+      <div class="feature-top"><span class="feature-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="21" r=".5"/></svg></span><span class="mini-tag">{% tr 'Connectivity' 'Muunganisho' %}</span></div>
+      <h3>{% tr 'Stay in control.' 'Simamia popote.' %}</h3>
+      <p>{% tr 'Manage compatible hardware from your cloud workspace and plan network roll-out with our team.' 'Simamia vifaa vinavyoendana kupitia mfumo wa wingu na panga usambazaji wa mtandao pamoja na timu yetu.' %}</p>
+      <div class="network-visual" aria-hidden="true">
+        <div class="network-device">
+          <img src="{% if site_media.network_left_image %}{{ site_media.network_left_image }}{% else %}{% eap_photo 'front' %}{% endif %}" alt="" data-device-photo>
+        </div>
+        <div class="network-core">
+          {% if site_media.network_core_image %}
+            <img src="{{ site_media.network_core_image }}" alt="">
+          {% else %}
+            <img src="{% static 'images/server-illustration.svg' %}" alt="">
+          {% endif %}
+          <strong>{% tr 'Cloud workspace' 'Mfumo wa wingu' %}</strong>
+        </div>
+        <div class="network-device">
+          <img src="{% if site_media.network_right_image %}{{ site_media.network_right_image }}{% else %}{% eap_photo 'angle' %}{% endif %}" alt="" data-device-photo>
+        </div>
+      </div>
+      <a class="text-link" href="{% url 'hardware' %}">{% tr 'Hardware compatibility' 'Vifaa vinavyofaa' %} ↗</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section photo-stories">
+  <div class="section-head reveal"><div><span class="eyebrow">{% tr 'WIFI FOR REAL SPACES' 'WI-FI KATIKA MAENEO HALISI' %}</span><h2>{% tr 'Good connections. Better business.' 'Muunganisho bora. Biashara bora.' %}</h2></div><p>{% tr 'From hospitality to offices, WorldLink can help you build a network around the people using it.' 'Kutoka ukarimu hadi ofisini, WorldLink inaweza kukusaidia kujenga mtandao unaowafaa watumiaji wako.' %}</p></div>
+  <div class="photo-tile-grid">
+    <article class="photo-tile reveal"><img src="{% if site_media.story_image_one %}{{ site_media.story_image_one }}{% else %}{% static 'images/photos/outdoor-hospitality.webp' %}{% endif %}" alt="Outdoor hospitality" loading="lazy" decoding="async"><div><h3>{% tr 'Hospitality and guest access' 'Wi‑Fi ya wageni na ukarimu' %}</h3><p>{% tr 'Create easy internet packages for lodges, cafes and guest spaces.' 'Unda vifurushi rahisi vya intaneti kwa lodges, migahawa na maeneo ya wageni.' %}</p><a href="{% url 'solution_detail' 'hotels-guesthouses' %}">{% tr 'Explore solution' 'Angalia suluhisho' %} →</a></div></article>
+    <article class="photo-tile reveal"><img src="{% if site_media.story_image_two %}{{ site_media.story_image_two }}{% else %}{% static 'images/photos/study.webp' %}{% endif %}" alt="Study or residence" loading="lazy" decoding="async"><div><h3>{% tr 'Managed customer sessions' 'Usimamizi wa wateja' %}</h3><p>{% tr 'See connected users, time remaining and support needs from one dashboard.' 'Angalia watumiaji waliounganishwa, muda uliobaki na mahitaji ya msaada kupitia dashibodi moja.' %}</p><a href="{% url 'feature_detail' 'customer-sessions' %}">{% tr 'Explore feature' 'Angalia kipengele' %} →</a></div></article>
+    <article class="photo-tile reveal"><img src="{% if site_media.story_image_three %}{{ site_media.story_image_three }}{% else %}{% static 'images/photos/workspace.webp' %}{% endif %}" alt="Workspace" loading="lazy" decoding="async"><div><h3>{% tr 'Sales and expenses overview' 'Muhtasari wa mauzo na gharama' %}</h3><p>{% tr 'Review records, compare earnings and costs, and plan withdrawals with confidence.' 'Pitia rekodi, linganisha mapato na gharama, na panga utoaji wa fedha kwa uhakika.' %}</p><a href="{% url 'feature_detail' 'sales-expenses' %}">{% tr 'Explore feature' 'Angalia kipengele' %} →</a></div></article>
+  </div>
+</section>
+
+<section class="hardware-band">
+  <div class="wrap photo-story-grid">
+    <div class="reveal">
+      <span class="eyebrow">{% tr 'THE RIGHT EQUIPMENT' 'VIFAA SAHIHI' %}</span>
+      <h2>{% tr 'Real networking devices, confirmed with our team.' 'Vifaa halisi vya mtandao, vikithibitishwa na timu yetu.' %}</h2>
+      <p>{% tr 'Before you buy, talk to WorldLink about access points, controller versions, vouchers and outdoor coverage. If you need hardware, you can also shop through World Link Security Systems.' 'Kabla ya kununua, zungumza na WorldLink kuhusu access point, version ya controller, vocha na coverage ya nje. Ukihitaji vifaa, unaweza pia kununua kupitia World Link Security Systems.' %}</p>
+      <div class="button-row"><a class="btn primary" href="{% url 'hardware' %}">{% tr 'Explore hardware' 'Angalia vifaa' %} ↗</a><a class="btn secondary" href="{{ network_shop_url }}">{% tr 'Shop networking equipment' 'Nunua vifaa vya mtandao' %}</a></div>
+    </div>
+    <div class="photo-frame reveal hardware-showcase">
+      <img src="{% if site_media.hardware_showcase_image %}{{ site_media.hardware_showcase_image }}{% else %}{% eap_photo 'front' %}{% endif %}" alt="TP-Link Omada EAP225 Outdoor" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-device-photo><p class="device-photo-note" hidden>{% tr 'Device illustration — upload a product photograph in Site settings.' 'Mchoro wa kifaa — pakia picha ya bidhaa kwenye Site settings.' %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section process">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="eyebrow">{% tr 'HOW IT WORKS' 'JINSI INAVYOFANYA KAZI' %}</span><h2>{% tr 'A clean workflow from setup to daily sales.' 'Mtiririko safi kutoka usanidi hadi mauzo ya kila siku.' %}</h2></div><p>{% tr 'WorldLink helps you plan internet access, customer onboarding, payments and business visibility.' 'WorldLink hukusaidia kupanga intaneti, uunganishaji wa wateja, malipo na ufuatiliaji wa biashara.' %}</p></div>
+    <div class="steps reveal"><article><span>01</span><h3>{% tr 'Connect equipment' 'Unganisha vifaa' %}</h3><p>{% tr 'Bring your internet line and supported devices, then confirm compatibility.' 'Leta internet line yako na vifaa vinavyofaa, kisha thibitisha uoanifu.' %}</p></article><article><span>02</span><h3>{% tr 'Set your packages' 'Weka vifurushi' %}</h3><p>{% tr 'Choose durations, prices and the kind of user experience you want to present.' 'Chagua muda, bei na aina ya matumizi unayotaka kuwaonyesha wateja.' %}</p></article><article><span>03</span><h3>{% tr 'Start selling and tracking' 'Anza kuuza na kufuatilia' %}</h3><p>{% tr 'Customers pay or redeem vouchers, connect to Wi‑Fi and you monitor usage and earnings.' 'Wateja hulipa au kutumia vocha, huunganishwa na Wi‑Fi na wewe hufuatilia matumizi na mapato.' %}</p></article></div>
+    <a class="text-link" href="{% url 'how' %}">{% tr 'See the full workflow' 'Angalia mtiririko wote' %} ↗</a>
+  </div>
+</section>
+
+<section class="section wrap calculator-section">
+  <div class="section-head reveal"><div><span class="eyebrow">{% tr 'PLAN YOUR BUSINESS' 'PANGA BIASHARA YAKO' %}</span><h2>{% tr 'What could your Wi-Fi earn?' 'Wi‑Fi yako inaweza kuingiza kiasi gani?' %}</h2></div><p>{% tr 'Explore scenarios with our revenue calculator. Start with your own assumptions.' 'Kadiria mapato kwa kutumia makadirio yako mwenyewe.' %}</p></div>
+  {% include 'website/calculator.html' %}
+</section>
+
+<section class="wrap final-cta reveal">
+  <div class="cta-inner full-bleed-cta">
+    <div class="cta-copy">
+      <span class="eyebrow">WORLDLINK HOTSPOT CLOUD</span>
+      <h2>{% tr 'Make every connection count.' 'Thamini kila muunganisho.' %}</h2>
+      <p>{% tr 'This system from World Link Security Systems brings together Wi‑Fi access, voucher sales, mobile payments, customer session monitoring, sales records and hardware planning in one clean cloud experience.' 'Mfumo huu kutoka World Link Security Systems unaunganisha matumizi ya Wi‑Fi, uuzaji wa vocha, malipo ya simu, ufuatiliaji wa wateja, rekodi za mauzo na mipango ya vifaa katika uzoefu mmoja safi wa wingu.' %}</p>
+      <div class="button-row"><a class="btn white-btn large" href="{% url 'register' %}">{% tr 'Get started' 'Anza sasa' %} ↗</a><a class="btn outline-white large" href="{{ shop_url }}">{% tr 'Visit the WorldLink store' 'Tembelea duka la WorldLink' %}</a></div>
+    </div>
+    <div class="cta-showcase full-image-showcase">
+      <img src="{% if site_media.final_cta_image %}{{ site_media.final_cta_image }}{% else %}{% static 'images/photos/cafe.webp' %}{% endif %}" alt="Business Wi-Fi environment" loading="lazy" decoding="async">
+      <div class="cta-showcase-badge">{% tr 'Business tools, hardware support and cloud control' 'Zana za biashara, msaada wa vifaa na udhibiti wa wingu' %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

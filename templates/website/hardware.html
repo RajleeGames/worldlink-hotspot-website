@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load static site_tags %}{% block content %}
+<section class="wrap wl-catalogue-hero">
+  <div class="breadcrumb"><a href="{% url 'home' %}">{% tr 'Home' 'Mwanzo' %}</a> / {% tr 'Hardware' 'Vifaa' %}</div>
+  <div class="wl-catalogue-intro"><div><span class="eyebrow">WORLDLINK / NETWORKING</span><h1>{% tr 'Build the right network.' 'Jenga mtandao unaofaa.' %}</h1><p>{% tr 'Choose equipment for the way your business operates. From outdoor access points to wired gateways, we help you plan a practical hotspot deployment.' 'Chagua vifaa kulingana na uendeshaji wa biashara yako. Kuanzia access point za nje hadi router, tunakusaidia kupanga usakinishaji wa hotspot.' %}</p></div><a class="btn secondary large" href="{{ network_shop_url }}">{% tr 'Explore the equipment store' 'Tembelea duka la vifaa' %} ↗</a></div>
+</section>
+<section class="wrap wl-catalogue" aria-label="{% tr 'Device catalogue' 'Orodha ya vifaa' %}">
+  <div class="wl-catalogue-heading"><h2>{% tr 'Explore network devices' 'Angalia vifaa vya mtandao' %}</h2><span>{{ devices|length }} {% tr 'devices' 'vifaa' %}</span></div>
+  <div class="wl-device-grid">
+    {% for device in devices %}
+    <article class="wl-device-card reveal">
+      {% include 'website/hardware_photo.html' %}
+      <div class="wl-device-body">
+        <span class="wl-device-status {% if device.status == 'tested' %}is-tested{% endif %}"><i></i>{% if device.status == 'tested' %}{% tr 'Tested configuration' 'Usanidi uliojaribiwa' %}{% else %}{% tr 'Compatibility check required' 'Uoanifu uthibitishwe' %}{% endif %}</span>
+        <h3><a href="{% url 'hardware_detail' device.pk %}">{{ device.name }}</a></h3>
+        <p>{% local device 'description' %}</p>
+        <div class="wl-device-actions"><a class="text-link" href="{% url 'hardware_detail' device.pk %}">{% tr 'Device details' 'Maelezo ya kifaa' %} →</a>{% hardware_specs device as specs %}{% if specs %}<a class="wl-spec-link" href="{{ specs }}">{% tr 'Manufacturer' 'Mtengenezaji' %} ↗</a>{% endif %}</div>
+      </div>
+    </article>
+    {% empty %}<p>{% tr 'Contact our team to discuss compatible equipment.' 'Wasiliana na timu yetu kuhusu vifaa vinavyofaa.' %}</p>{% endfor %}
+  </div>
+  <div class="wl-equipment-note"><div><h2>{% tr 'Already own equipment?' 'Tayari una vifaa?' %}</h2><p>{% tr 'Share your model, hardware revision and controller or RouterOS version with us. We will help you check the required configuration before installation. A router alone does not provide an internet subscription.' 'Tutumie modeli, toleo la kifaa na toleo la controller au RouterOS. Tutakusaidia kuthibitisha usanidi kabla ya usakinishaji. Router pekee haitoi huduma ya intaneti.' %}</p></div><a class="btn secondary" href="{% url 'contact' %}?topic=setup">{% tr 'Check my equipment' 'Kagua vifaa vyangu' %} →</a></div>
+</section>
+{% include 'website/store_panel.html' %}
+{% endblock %}

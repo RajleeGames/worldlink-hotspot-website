@@ -1,0 +1,8 @@
+[Unit]
+Description=Process website inquiry notifications once a minute
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+Unit=hotspot-website-mail.service
+[Install]
+WantedBy=timers.target

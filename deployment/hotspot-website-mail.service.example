@@ -1,0 +1,12 @@
+[Unit]
+Description=Process WorldLink website email and SMS queues
+After=network-online.target
+[Service]
+Type=oneshot
+User=wlwebsite
+Group=wlwebsite
+WorkingDirectory=/var/www/worldlink-hotspot-website
+ExecStart=/var/www/worldlink-hotspot-website/.venv/bin/python manage.py send_inquiry_emails --limit 20
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0027

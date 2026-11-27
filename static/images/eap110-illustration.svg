@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 620'>
+  <defs>
+    <linearGradient id='g' x1='0' x2='1'>
+      <stop offset='0' stop-color='#eff7fb'/>
+      <stop offset='1' stop-color='#d7ebf6'/>
+    </linearGradient>
+    <filter id='s' x='-20%' y='-20%' width='140%' height='140%'>
+      <feDropShadow dx='0' dy='18' stdDeviation='18' flood-color='#7cb8d4' flood-opacity='.18'/>
+    </filter>
+  </defs>
+  <rect width='900' height='620' rx='36' fill='#faf7ef'/>
+  <rect x='90' y='54' width='720' height='512' rx='30' fill='url(#g)'/>
+  <g filter='url(#s)'>
+    <rect x='362' y='120' width='176' height='332' rx='42' fill='#fff'/>
+    <rect x='380' y='152' width='140' height='268' rx='34' fill='#f8fcff' stroke='#dbe6ec' stroke-width='4'/>
+    <circle cx='450' cy='257' r='11' fill='#2479a6'/>
+    <path d='M406 233c25-25 64-25 89 0' fill='none' stroke='#2479a6' stroke-width='10' stroke-linecap='round'/>
+    <path d='M421 271c16-16 42-16 58 0' fill='none' stroke='#55acd5' stroke-width='9' stroke-linecap='round'/>
+    <rect x='440' y='430' width='20' height='22' rx='8' fill='#dfeef6'/>
+  </g>
+  <text x='450' y='500' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='38' font-weight='700' fill='#2479a6'>TP-Link EAP110</text>
+  <text x='450' y='536' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='22' fill='#536571'>Indoor / simple fallback illustration</text>
+</svg>

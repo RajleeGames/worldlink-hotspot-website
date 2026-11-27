@@ -1,0 +1,66 @@
+{% extends 'base.html' %}{% load static site_tags %}{% block content %}
+<section class="page-hero wrap">
+  <div class="breadcrumb"><a href="{% url 'home' %}">{% tr 'Home' 'Mwanzo' %}</a> / {{ page_title }}</div>
+  <span class="eyebrow">WORLDLINK / {{ page|upper }}</span>
+  <h1>{{ data.title }}</h1>
+  <p class="lead">{{ data.intro }}</p>
+</section>
+
+<section class="wrap sub-section">
+  {% if detail_entries %}
+    <div class="info-grid detail-grid">
+      {% for item in detail_entries %}
+        <article class="info-card detail-card photo-detail-card reveal">
+          <div class="card-photo"><img src="{% story_photo item.slug %}" loading="lazy" decoding="async" alt="{% story_alt item.slug %}"></div>
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.description }}</p>
+          {% if page == 'features' %}
+            <a class="text-link detail-link" href="{% url 'feature_detail' item.slug %}">{% tr 'Explore feature' 'Angalia kipengele' %}<span aria-hidden="true">→</span></a>
+          {% else %}
+            <a class="text-link detail-link" href="{% url 'solution_detail' item.slug %}">{% tr 'View solution' 'Angalia suluhisho' %}<span aria-hidden="true">→</span></a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="info-grid">
+      {% for title, description in data.sections %}
+        <article class="info-card reveal">
+          <span class="feature-number">{{ forloop.counter|stringformat:'02d' }} /</span>
+          <h2>{{ title }}</h2>
+          <p>{{ description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page == 'about' %}
+    <div class="about-panels">
+      <article class="info-card about-story-card reveal">
+        <div class="about-story-copy">
+          <span class="eyebrow">{% tr 'WORLDLINK HOTSPOT CLOUD' 'WORLDLINK HOTSPOT CLOUD' %}</span>
+          <h2>{% tr 'A practical platform for Wi-Fi operators.' 'Mfumo wa vitendo kwa waendeshaji wa Wi-Fi.' %}</h2>
+          <p>{% tr 'This website introduces the business side of WorldLink Hotspot Cloud. The product is built to help hotspot owners package internet access, accept supported mobile payments, monitor customers, track earnings and plan devices from one clean workspace.' 'Tovuti hii inaeleza upande wa biashara wa WorldLink Hotspot Cloud. Bidhaa imejengwa kuwasaidia wamiliki wa hotspot kupanga vifurushi vya intaneti, kupokea malipo ya simu yanayosaidiwa, kufuatilia wateja, kuona mapato na kupanga vifaa kutoka sehemu moja safi ya kazi.' %}</p>
+          <p>{% tr 'Behind the product is World Link Security Systems, a team working across security systems, networking, cloud software and deployment support. If you want to buy devices, request installation or check compatibility, the same team can guide you.' 'Nyuma ya bidhaa hii yupo World Link Security Systems, timu inayofanya kazi kwenye mifumo ya usalama, networking, cloud software na msaada wa deployment. Ukihitaji kununua vifaa, kuomba usakinishaji au kuthibitisha compatibility, timu hiyo hiyo inaweza kukuongoza.' %}</p>
+          <div class="button-row"><a class="btn primary" href="{{ shop_url }}">{% tr 'Visit the WorldLink store' 'Tembelea duka la WorldLink' %} ↗</a><a class="btn secondary" href="{% url 'contact' %}">{% tr 'Talk to our team' 'Wasiliana na timu yetu' %}</a></div>
+        </div>
+        <div class="about-story-media"><img src="{% if site_media.story_image_three %}{{ site_media.story_image_three }}{% else %}{% static 'images/photos/workspace.webp' %}{% endif %}" alt="{% tr 'WorldLink support workspace' 'Eneo la kazi la msaada wa WorldLink' %}" loading="lazy"></div>
+      </article>
+      <div class="about-highlight-grid reveal">
+        <article class="info-card"><span class="mini-tag">{% tr 'Cloud operations' 'Uendeshaji wa wingu' %}</span><h3>{% tr 'One workspace' 'Sehemu moja ya kazi' %}</h3><p>{% tr 'Bring vouchers, sessions, sales and monitoring together in one flow.' 'Unganisha vocha, sessions, mauzo na ufuatiliaji kwenye mtiririko mmoja.' %}</p></article>
+        <article class="info-card"><span class="mini-tag">{% tr 'Payments' 'Malipo' %}</span><h3>{% tr 'Mobile-money ready' 'Tayari kwa malipo ya simu' %}</h3><p>{% tr 'Designed around supported mobile-money workflows for easier customer access.' 'Imeundwa kuendana na mobile-money workflows zinazosaidiwa kwa ufikiaji rahisi wa wateja.' %}</p></article>
+        <article class="info-card"><span class="mini-tag">{% tr 'Hardware support' 'Msaada wa vifaa' %}</span><h3>{% tr 'Buy, plan and install' 'Nunua, panga na sakinisha' %}</h3><p>{% tr 'Need devices? You can also buy from worldlinksecurity.co.tz/shop and ask our team to help with rollout.' 'Unahitaji vifaa? Unaweza pia kununua kupitia worldlinksecurity.co.tz/shop na kuomba timu yetu ikusaidie kwenye rollout.' %}</p></article>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if page != 'privacy' and page != 'terms' %}
+    <div class="button-row sub-actions"><a class="btn primary" href="{% url 'register' %}">{% tr 'Get started' 'Anza sasa' %} ↗</a><a class="btn secondary" href="{% url 'contact' %}">{% tr 'Talk to our team' 'Wasiliana na timu yetu' %}</a></div>
+  {% else %}
+    {% if page == 'privacy' %}
+      <article class="info-card newsletter-privacy"><h2>{% tr 'Newsletter preferences' 'Mapendeleo ya taarifa' %}</h2><p>{% tr 'If you subscribe, we store your email, language and consent date for product updates. You can request removal at any time through our contact page. No messages are sent by the website itself.' 'Ukijiandikisha, tunahifadhi barua pepe, lugha na tarehe ya ridhaa kwa taarifa za bidhaa. Unaweza kuomba kuondolewa kupitia ukurasa wa mawasiliano wakati wowote. Tovuti yenyewe haitumi ujumbe.' %}</p></article>
+    {% endif %}
+    <p class="fine-print">{% tr 'For questions, contact our team.' 'Kwa maswali, wasiliana nasi.' %} <a href="{% url 'contact' %}">{% tr 'Contact' 'Mawasiliano' %} ↗</a></p>
+  {% endif %}
+</section>
+{% endblock %}

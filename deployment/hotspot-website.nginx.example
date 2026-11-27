@@ -1,0 +1,49 @@
+# Example only. Install limit_req_zone directives once in nginx http{} context.
+# Choose a distinct hostname and confirm port 8097 is free before enabling.
+limit_req_zone $binary_remote_addr zone=wl_site_forms:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=wl_site_metrics:10m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=wl_site_admin:10m rate=10r/m;
+server {
+    listen 80;
+    server_name hotspot.worldlinksecurity.co.tz;
+    client_max_body_size 55m;
+    limit_req_status 429;
+    location /static/ { alias /var/www/worldlink-hotspot-website/staticfiles/; expires 1h; }
+    location ~* ^/media/.*\.(png|jpe?g|webp|mp4|ico)$ {
+        root /var/www/worldlink-hotspot-website;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+        add_header Cache-Control "public, max-age=3600";
+    }
+    location /media/ { return 404; }
+    location = /contact/ {
+        limit_req zone=wl_site_forms burst=5 nodelay;
+        include /etc/nginx/proxy_params;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:8097;
+    }
+    location = /subscribe/ {
+        limit_req zone=wl_site_forms burst=5 nodelay;
+        include /etc/nginx/proxy_params;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:8097;
+    }
+    location = /metrics/event/ {
+        limit_req zone=wl_site_metrics burst=20 nodelay;
+        access_log off;
+        include /etc/nginx/proxy_params;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:8097;
+    }
+    location = /admin/login/ {
+        limit_req zone=wl_site_admin burst=5 nodelay;
+        include /etc/nginx/proxy_params;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:8097;
+    }
+    location / {
+        include /etc/nginx/proxy_params;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://127.0.0.1:8097;
+    }
+}

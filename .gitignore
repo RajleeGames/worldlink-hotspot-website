@@ -1,0 +1,63 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Databases and backups
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+*.bak
+backups/
+db_backup_*
+media_backup_*
+
+# Uploaded files
+media/
+staticfiles/
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Development files
+.vscode/
+.idea/
+*.log
+*.zip
+
+# Production secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database and backups
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+*.bak
+db_backup_*
+media_backup_*
+backups/
+
+# Environment and uploads
+.venv/
+venv/
+__pycache__/
+*.pyc
+media/
+staticfiles/
+node_modules/
+*.log
+*.zip

@@ -1,0 +1,14 @@
+[Unit]
+Description=WorldLink Hotspot marketing website (separate from operational system)
+After=network.target
+[Service]
+User=wlwebsite
+Group=wlwebsite
+WorkingDirectory=/var/www/worldlink-hotspot-website
+ExecStart=/var/www/worldlink-hotspot-website/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8097 --workers 2 --timeout 45 --access-logfile - --error-logfile -
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0027
+[Install]
+WantedBy=multi-user.target

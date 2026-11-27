@@ -1,0 +1,8 @@
+{% load site_tags %}{% hardware_photo device as product_image %}
+<figure class="wl-device-media" data-catalogue-photo>
+  {% if product_image %}<img src="{{ product_image }}" alt="{{ device.name }}" loading="{{ photo_loading|default:'lazy' }}" decoding="async">{% endif %}
+  <div class="wl-device-placeholder" {% if product_image %}hidden{% endif %}>
+    <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="9" width="32" height="30" rx="5"/><path d="m10 31 9-9 7 7 5-5 8 8"/><circle cx="30" cy="18" r="3"/></svg>
+    <span>{% tr 'Product photograph unavailable' 'Picha ya bidhaa haipatikani' %}</span>
+  </div>
+</figure>

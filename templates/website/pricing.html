@@ -1,0 +1,52 @@
+{% extends 'base.html' %}{% load site_tags %}{% block content %}
+<section class="page-hero wrap pricing-hero">
+  <div class="breadcrumb"><a href="{% url 'home' %}">{% tr 'Home' 'Mwanzo' %}</a> / {% tr 'Pricing' 'Bei' %}</div>
+  <span class="eyebrow">WORLDLINK / PRICING</span>
+  <h1>{% tr 'Simple pricing for growing hotspot businesses.' 'Bei rahisi kwa biashara za hotspot zinazokua.' %}</h1>
+  <p class="lead">{% tr 'Start with one clear monthly plan, then contact us for setup, hardware and installation according to your site.' 'Anza na mpango mmoja wa mwezi wenye uwazi, kisha wasiliana nasi kuhusu usanidi, vifaa na usakinishaji kulingana na eneo lako.' %}</p>
+</section>
+
+<section class="wrap sub-section pricing-shell">
+  <div class="pricing-grid">
+    {% for plan in plans %}
+      <article class="info-card plan {% if plan.featured %}featured{% endif %}">
+        {% if plan.featured %}<span class="mini-tag mini-tag-warm">{% tr 'Recommended' 'Pendekezo' %}</span>{% endif %}
+        <h2>{{ plan.name }}</h2>
+        <p>{% local plan 'description' %}</p>
+        <div class="plan-price">{% if plan.price_tzs %}<small>TZS</small> {{ plan.price_tzs|comma }} <span>/ {% tr 'month' 'mwezi' %}</span>{% else %}{% tr 'Contact us' 'Wasiliana nasi' %}{% endif %}</div>
+        {% local plan 'features' as plan_features %}
+        <ul class="tick-list">{% for f in plan_features|lines %}<li>{{ f }}</li>{% endfor %}</ul>
+        <a class="btn primary" href="{% url 'contact' %}?topic=pricing">{% tr 'Request details' 'Omba maelezo' %} ↗</a>
+      </article>
+    {% empty %}
+      <article class="info-card plan featured">
+        <span class="mini-tag mini-tag-warm">{% tr 'Starter plan' 'Mpango wa kuanzia' %}</span>
+        <h2>{% tr 'Business Starter' 'Business Starter' %}</h2>
+        <p>{% tr 'A clean monthly plan for small to medium Wi-Fi businesses that want voucher sales, payment visibility and remote access.' 'Mpango safi wa kila mwezi kwa biashara ndogo na za kati za Wi-Fi zinazohitaji vocha, muonekano wa malipo na usimamizi wa mbali.' %}</p>
+        <div class="plan-price"><small>TZS</small> 20,000 <span>/ {% tr 'month' 'mwezi' %}</span></div>
+        <ul class="tick-list">
+          <li>{% tr 'Cloud workspace access' 'Ufikiaji wa mfumo wa wingu' %}</li>
+          <li>{% tr 'Voucher package management' 'Usimamizi wa vifurushi vya vocha' %}</li>
+          <li>{% tr 'Connected users and sessions' 'Watumiaji waliounganishwa na sessions' %}</li>
+          <li>{% tr 'Sales and expense overview' 'Muhtasari wa mauzo na gharama' %}</li>
+          <li>{% tr 'Mobile browser access' 'Ufikiaji kwa simu' %}</li>
+          <li>{% tr 'WorldLink setup support' 'Msaada wa usanidi kutoka WorldLink' %}</li>
+        </ul>
+        <a class="btn primary" href="{% url 'contact' %}?topic=pricing">{% tr 'Request setup' 'Omba usanidi' %} ↗</a>
+      </article>
+    {% endfor %}
+
+    <article class="info-card pricing-note">
+      <span class="eyebrow">{% tr 'WHAT IS INCLUDED?' 'KIPI KINAJUMUISHWA?' %}</span>
+      <h2>{% tr 'Before you launch' 'Kabla hujazindua' %}</h2>
+      <ul class="tick-list compact">
+        <li>{% tr 'Access to the cloud dashboard and support resources' 'Ufikiaji wa dashibodi ya wingu na nyenzo za msaada' %}</li>
+        <li>{% tr 'Guidance on compatible hardware and controller setup' 'Mwongozo wa vifaa vinavyoendana na usanidi wa controller' %}</li>
+        <li>{% tr 'Advice on captive portal flow and payment setup' 'Ushauri wa captive portal na usanidi wa malipo' %}</li>
+        <li>{% tr 'Optional hardware, cabling and installation quoted separately' 'Vifaa, nyaya na usakinishaji hutolewa bei tofauti' %}</li>
+      </ul>
+      <a class="text-link" href="{% url 'hardware' %}">{% tr 'See compatible hardware' 'Angalia vifaa vinavyofaa' %} ↗</a>
+    </article>
+  </div>
+</section>
+{% endblock %}
