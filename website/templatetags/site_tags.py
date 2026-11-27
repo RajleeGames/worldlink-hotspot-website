@@ -73,3 +73,9 @@ def story_photo(context,slug):
         return static('images/photos/cafe-work.jpg')
     photos={'wifi-entrepreneurs':'outdoor-hospitality','hotels-guesthouses':'guesthouse','cafes-restaurants':'cafe','student-residences':'study','commercial-spaces':'workspace','vouchers':'desk','mobile-money':'desk','customer-sessions':'study','sales-expenses':'workspace','cloud-access':'workspace','multi-location':'guesthouse'}
     return static('images/photos/'+photos.get(slug,'workspace')+'.webp')
+
+
+@register.simple_tag(takes_context=True)
+def seo_structured_data(context):
+    from website.seo import structured_data
+    return structured_data(context)

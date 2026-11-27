@@ -2,6 +2,7 @@ from django.conf import settings
 from .models import SiteSettings, PageSEO, DetailMedia
 from .cms import text_overrides
 from django.templatetags.static import static
+from .seo import seo_links
 
 
 def site_context(request):
@@ -46,7 +47,7 @@ def site_context(request):
     def absolute_media(url):
         if not url: return ''
         return request.build_absolute_uri(url) if not settings.SITE_URL else settings.SITE_URL + url if url.startswith('/') else url
-    share = (seo.share_image.url if seo and seo.share_image else file_url('social_share_image')) or static('images/hotspot-logo.png')
+    share = (seo.share_image.url if seo and seo.share_image else file_url('social_share_image')) or static('images/hotspot-social-share.png')
     return {
         'cms_texts': text_overrides(request),
         'detail_media_map': {r.slug:r for r in DetailMedia.objects.all()},
@@ -86,6 +87,6 @@ def site_context(request):
         'about_image_url': file_url('about_image'),
         'contact_email': get('email', settings.CONTACT_EMAIL),
         'whatsapp_url': ('https://wa.me/' + wa) if wa else '',
-        'canonical_url': (settings.SITE_URL + request.path) if settings.SITE_URL else '',
+        **seo_links(request, lang),
         'site_url': settings.SITE_URL,
     }

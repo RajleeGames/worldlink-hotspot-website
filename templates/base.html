@@ -7,11 +7,20 @@
   <meta name="description" content="{% if seo_description %}{{ seo_description }}{% elif site_description %}{{ site_description }}{% else %}{% tr 'Manage your Wi-Fi business, vouchers and mobile payments with WorldLink Hotspot Cloud.' 'Simamia biashara yako ya Wi-Fi, vocha na malipo kwa simu kupitia WorldLink Hotspot Cloud.' %}{% endif %}">
   <title>{% if seo_title %}{{ seo_title }}{% else %}{% if page_title %}{{ page_title }} | {% endif %}WorldLink Hotspot Cloud{% endif %}</title>
   {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}"><meta property="og:url" content="{{ canonical_url }}">{% endif %}
+  {% if seo_noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+  {% for alternate in seo_alternates %}<link rel="alternate" hreflang="{{ alternate.language }}" href="{{ alternate.url }}">{% endfor %}
+  <meta property="og:site_name" content="WorldLink Hotspot Cloud">
+  <meta property="og:locale" content="{% if lang == 'sw' %}sw_TZ{% else %}en_TZ{% endif %}">
+  <meta property="og:locale:alternate" content="{% if lang == 'sw' %}en_TZ{% else %}sw_TZ{% endif %}">
   <meta property="og:title" content="{% if seo_title %}{{ seo_title }}{% else %}{% if page_title %}{{ page_title }} | {% endif %}WorldLink Hotspot Cloud{% endif %}">
   <meta property="og:type" content="website">
   <meta property="og:description" content="{{ seo_description|default:site_description|default:'WorldLink Hotspot Cloud — Wi-Fi business management' }}">
   <meta property="og:image" content="{{ seo_share_image }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% if seo_title %}{{ seo_title }}{% elif page_title %}{{ page_title }} | WorldLink Hotspot Cloud{% else %}WorldLink Hotspot Cloud{% endif %}">
+  <meta name="twitter:description" content="{{ seo_description|default:site_description|default:'WorldLink Hotspot Cloud — Wi-Fi business management' }}">
+  <meta name="twitter:image" content="{{ seo_share_image }}">
+  {% seo_structured_data %}
   {% if search_verification %}<meta name="google-site-verification" content="{{ search_verification }}">{% endif %}
   <link rel="apple-touch-icon" href="{{ brand_symbol_url }}">
   <link rel="icon" href="{{ brand_favicon_url }}" type="image/png">
