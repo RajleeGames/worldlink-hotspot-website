@@ -65,6 +65,7 @@ def structured_data(context):
     if profiles:
         company['sameAs'] = profiles
     website = {'@type': 'WebSite', '@id': site, 'name': 'WorldLink Hotspot Cloud',
+               'alternateName': ['WorldLink Hotspot', 'WL Hotspot Cloud'],
                'url': home, 'inLanguage': ['en', 'sw'], 'publisher': {'@id': org}}
     graph = [company, website]
     if route in ('home', 'platform', 'pricing'):
